@@ -1,0 +1,49 @@
+{
+  "features": [
+    "object_type",
+    "contract_type",
+    "region",
+    "budget_mln",
+    "planned_duration_days",
+    "budget_per_month",
+    "winter_end",
+    "contractor_exp_years",
+    "new_firm",
+    "payment_delay_days",
+    "change_orders",
+    "supply_disruptions",
+    "weather_downtime_days"
+  ],
+  "ex_ante_features": [
+    "object_type",
+    "contract_type",
+    "region",
+    "budget_mln",
+    "planned_duration_days",
+    "budget_per_month",
+    "winter_end"
+  ],
+  "target": "delay_days",
+  "best_model": "catboost",
+  "risk_threshold_days": 90,
+  "risk_proba_threshold": 0.03,
+  "ex_ante_risk_proba_threshold": 0.03,
+  "conformal_q_days": 22.25173330505823,
+  "data_sha256": "a33d06cc8bab280059b9dde59a6f0a91fd93d28204ed9431c7ac6de89516006d",
+  "train_years": "2018–2023 (итоговая модель)",
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "optuna": "5.1.0",
+    "dowhy": "0.14",
+    "econml": "0.17.1",
+    "causal-learn": "0.1.4.8",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0"
+  },
+  "seed": 42
+}
