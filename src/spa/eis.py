@@ -22,8 +22,28 @@ FIELDS = {
                                                      "инн исполнителя"]),
     "okpd2": ("Код ОКПД2", ["окпд2", "окпд"]),
     "customer": ("Заказчик", ["заказчик: наименование", "наименование заказчика", "заказчик"]),
+    "object": ("Объект закупки", ["объект закупки: наименование", "объект закупки", "наименование объекта",
+                                  "предмет контракта"]),
+    "status": ("Статус контракта", ["статус контракта", "статус"]),
 }
 OKPD_TO_TYPE_DEFAULT = {"41": "Социальные", "42": "Дороги и мосты"}
+# если в выгрузке нет ОКПД2 — тип объекта по наименованию объекта закупки (порядок правил важен)
+TYPE_RULES = [
+    ("Дороги и мосты", r"дорог|мост|путепровод|тротуар|улиц|проспект|набережн"),
+    ("Промышленные", r"котельн|очистн|водопровод|водоподготов|канализац|теплосет|тепловой сет|теплоснабж|"
+                     r"электроснабж|насосн|коллектор|кнс"),
+    ("Социальные", r"школ|детск|сад|образоват|больниц|поликлин|здравоохран|диспансер|спорт|культур|музе|"
+                   r"библиотек|университет|техникум|колледж|социальн"),
+    ("Жилые дома", r"жилого дома|жилых дом|многоквартир|мкд"),
+]
+
+
+def infer_type(name: str, default: str) -> str:
+    low = str(name).lower()
+    for obj_type, pattern in TYPE_RULES:
+        if re.search(pattern, low):
+            return obj_type
+    return default
 
 
 def read_any(data: bytes, filename: str) -> pd.DataFrame:
@@ -86,10 +106,13 @@ def aggregate_contracts(raw: pd.DataFrame, mapping: dict) -> tuple[pd.DataFrame,
     d["supplier_inn"] = to_text_id(raw[mapping["supplier_inn"]]) if mapping.get("supplier_inn") else np.nan
     d["okpd2"] = raw[mapping["okpd2"]].astype(str).str.extract(r"(\d{2})", expand=False) if mapping.get("okpd2") else np.nan
     d["customer"] = raw[mapping["customer"]] if mapping.get("customer") else np.nan
+    d["object"] = raw[mapping["object"]] if mapping.get("object") else np.nan
+    d["status"] = raw[mapping["status"]] if mapping.get("status") else np.nan
     g = d.groupby("contract_id", sort=False)
     c = pd.DataFrame({
         "price": g["price"].max(), "start": g["start"].min(), "end": g["end"].max(),
         "supplier_inn": g["supplier_inn"].first(), "customer": g["customer"].first(),
+        "object": g["object"].first(), "status": g["status"].first(),
         "okpd2": g["okpd2"].agg(lambda x: x.mode().iloc[0] if x.notna().any() else np.nan),
         "positions": g.size(),
     }).reset_index()
@@ -104,7 +127,10 @@ def aggregate_contracts(raw: pd.DataFrame, mapping: dict) -> tuple[pd.DataFrame,
 
 def ex_ante_features(contracts: pd.DataFrame, region: str, okpd_map: dict, default_type: str) -> pd.DataFrame:
     f = pd.DataFrame(index=contracts.index)
-    f["object_type"] = contracts["okpd2"].map(okpd_map).fillna(default_type)
+    by_okpd = contracts["okpd2"].map(okpd_map)
+    by_name = contracts["object"].apply(lambda x: infer_type(x, default_type)) if contracts["object"].notna().any() \
+        else pd.Series(default_type, index=contracts.index)
+    f["object_type"] = by_okpd.fillna(by_name)
     f["contract_type"] = "гос"
     f["region"] = region
     f["budget_mln"] = (contracts["price"] / 1e6).round(2)
