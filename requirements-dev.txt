@@ -1,0 +1,6 @@
+# для тестов и пересборки ноутбуков:  python -m pip install -r requirements-dev.txt
+-r requirements.txt
+pytest==9.2.0
+nbformat
+nbconvert==7.18.0
+ipykernel==7.4.0

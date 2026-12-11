@@ -1,0 +1,9 @@
+[project]
+name = "spa-construction-delays"
+version = "1.0.0"
+description = "СПА: причинно-следственный анализ факторов нарушения сроков строительных проектов"
+requires-python = ">=3.12,<3.14"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore"]
