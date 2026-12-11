@@ -1,0 +1,11 @@
+[server]
+# не спрашивать e-mail в терминале при первом запуске
+showEmailPrompt = false
+maxUploadSize = 50
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#257de0"
