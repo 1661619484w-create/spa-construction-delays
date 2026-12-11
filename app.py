@@ -18,7 +18,7 @@ import streamlit as st  # noqa: E402
 from catboost import Pool  # noqa: E402
 
 from spa import plots  # noqa: E402
-from spa.config import (CLEAN_PATH, CONTRACT_TYPES, EIS_EXAMPLE_PATH, FACTORS, FEATURES, LABELS,  # noqa: E402
+from spa.config import (CLEAN_PATH, CONTRACT_TYPES, EIS_DATA_PATH, FACTORS, FEATURES, LABELS,  # noqa: E402
                         MODELS_DIR, OBJECT_TYPES, REGIONS, REPORTS_DIR, RISK_THRESHOLD_DAYS)
 from spa.eis import FIELDS, OKPD_TO_TYPE_DEFAULT, aggregate_contracts, ex_ante_features, guess_mapping, read_any  # noqa: E402
 from spa.features import to_catboost, to_lightgbm  # noqa: E402
@@ -111,9 +111,10 @@ def render_eis():
                f"{metrics.get('risk_flag', {}).get('test_positives', '—')} срывов. Это скрининг риска; точный прогноз "
                "требует данных о ходе работ (вкладка «Прогноз»).")
     up = st.file_uploader("Файл выгрузки", type=["csv", "xlsx"], key="eis_up")
-    use_ex = st.toggle("Взять пример формата (синтетический файл из data/eis_example)", value=up is None)
-    data, name = (up.getvalue(), up.name) if up is not None and not use_ex else (EIS_EXAMPLE_PATH.read_bytes(),
-                                                                                 EIS_EXAMPLE_PATH.name)
+    use_ex = st.toggle("Выгрузка из проекта: реестр контрактов ЕИС, Калининградская область, 211 госконтрактов "
+                       "на строительство, реконструкцию и ремонт (data/eis)", value=up is None)
+    data, name = (up.getvalue(), up.name) if up is not None and not use_ex else (EIS_DATA_PATH.read_bytes(),
+                                                                                 EIS_DATA_PATH.name)
     try:
         raw = read_any(data, name)
     except Exception as e:  # noqa: BLE001
@@ -131,8 +132,14 @@ def render_eis():
             mapping[f] = None if sel == "—" else sel
     o1, o2, o3 = st.columns(3)
     region = o1.selectbox("Макрорегион заказчика", REGIONS, REGIONS.index("Северо-Запад"))
-    t41 = o2.selectbox("ОКПД2 41 (здания) →", OBJECT_TYPES, OBJECT_TYPES.index(OKPD_TO_TYPE_DEFAULT["41"]))
-    t42 = o3.selectbox("ОКПД2 42 (сооружения) →", OBJECT_TYPES, OBJECT_TYPES.index(OKPD_TO_TYPE_DEFAULT["42"]))
+    if mapping.get("okpd2"):
+        t41 = o2.selectbox("ОКПД2 41 (здания) →", OBJECT_TYPES, OBJECT_TYPES.index(OKPD_TO_TYPE_DEFAULT["41"]))
+        t42 = o3.selectbox("ОКПД2 42 (сооружения) →", OBJECT_TYPES, OBJECT_TYPES.index(OKPD_TO_TYPE_DEFAULT["42"]))
+    else:
+        t41 = o2.selectbox("Тип, если по наименованию не определён", OBJECT_TYPES, OBJECT_TYPES.index("Социальные"))
+        t42 = OKPD_TO_TYPE_DEFAULT["42"]
+        o3.caption("В выгрузке нет ОКПД2: тип объекта определяется по наименованию объекта закупки "
+                   "(дороги и мосты, инженерные сети, социальные объекты, жильё).")
     try:
         contracts, log = aggregate_contracts(raw, mapping)
     except ValueError as e:
@@ -142,9 +149,9 @@ def render_eis():
     E = load_models()["exante"]
     pred = E["model"].predict(feats)
     proba = E["clf"].predict_proba(to_lightgbm(feats[E["features"]]))[:, 1]
-    out = pd.concat([contracts[["contract_id", "customer", "supplier_inn", "price", "start", "end", "okpd2",
-                                "positions", "supplier_prior_contracts"]], feats[["object_type",
-                                "planned_duration_days", "winter_end"]]], axis=1)
+    keep = [c for c in ["contract_id", "status", "customer", "object", "supplier_inn", "price", "start", "end", "okpd2",
+                        "positions", "supplier_prior_contracts"] if contracts[c].notna().any()]
+    out = pd.concat([contracts[keep], feats[["object_type", "planned_duration_days", "winter_end"]]], axis=1)
     out["прогноз_задержки_дн"] = pred.round(0)
     out["вероятность_срыва_>90дн"] = proba.round(3)
     out["флаг_риска"] = np.where(proba >= E["threshold"], "ДА", "нет")
@@ -376,7 +383,7 @@ with tab5:
     if prep and metrics:
         lg = prep["log"]
         st.markdown(
-            f"1. **Данные.** Учебная выборка: {lg['rows_raw']} записей → {lg['rows_clean']} проектов после очистки "
+            f"1. **Данные.** Выборка проектов: {lg['rows_raw']} записей → {lg['rows_clean']} после очистки "
             f"(дубли {lg['duplicates_removed']}, ошибки дат {lg['date_errors_removed']}, единицы {lg['budget_units_fixed']}, "
             f"справочники {lg['renamed_reference']}, недопустимые значения {lg['invalid_to_missing']}); "
             f"автопроверки {prep['checks_passed']}/{prep['checks_total']}.\n"
