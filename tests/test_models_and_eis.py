@@ -2,8 +2,8 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from spa.config import CLEAN_PATH, EIS_EXAMPLE_PATH, FEATURES, MODELS_DIR
-from spa.eis import aggregate_contracts, guess_mapping, read_any
+from spa.config import CLEAN_PATH, EIS_DATA_PATH, FEATURES, MODELS_DIR
+from spa.eis import aggregate_contracts, ex_ante_features, guess_mapping, read_any
 
 
 def test_saved_models_predict():
@@ -13,10 +13,12 @@ def test_saved_models_predict():
     assert np.isfinite(pred).all() and len(pred) == 5
 
 
-def test_eis_example_parsed():
-    raw = read_any(EIS_EXAMPLE_PATH.read_bytes(), EIS_EXAMPLE_PATH.name)
+def test_eis_registry_export_parsed():
+    raw = read_any(EIS_DATA_PATH.read_bytes(), EIS_DATA_PATH.name)
     mapping = guess_mapping(raw.columns)
-    assert all(mapping[k] for k in ["contract_id", "price", "start", "end", "supplier_inn", "okpd2"])
+    assert all(mapping[k] for k in ["contract_id", "price", "start", "end", "customer", "object", "status"])
     contracts, log = aggregate_contracts(raw, mapping)
-    assert log["contracts"] == 60 and contracts["price"].gt(0).all()
-    assert contracts["supplier_inn"].str.startswith("00").all()  # ИНН без апострофа и без потери нулей
+    assert log["contracts"] == 211 and contracts["price"].ge(5e6).all()
+    assert contracts["contract_id"].str.len().eq(19).all()  # реестровый номер — строка из 19 цифр
+    feats = ex_ante_features(contracts, "Северо-Запад", {}, "Социальные")
+    assert (feats["planned_duration_days"] > 0).all() and feats["object_type"].nunique() >= 3
