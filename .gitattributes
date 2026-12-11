@@ -1,0 +1,4 @@
+* text=auto
+*.bat text eol=crlf
+*.joblib binary
+*.png binary
