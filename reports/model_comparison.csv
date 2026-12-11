@@ -1,0 +1,6 @@
+model,name,cv_mae,train_mae,valid_mae,valid_ci_lo,valid_ci_hi,params,trials
+median,Медиана (база),64.83,65.76,65.9,52.49,83.11,{},0
+huber,Линейная (Хьюбер),43.33,44.05,47.72,36.01,63.4,"{""epsilon"": 1.7358543926614463, ""alpha"": 0.8584247565945925}",20
+rf,Случайный лес,39.75,26.71,40.92,29.75,56.47,"{""max_depth"": 14, ""min_samples_leaf"": 4, ""max_features"": 0.32479561626896214}",20
+lgbm,LightGBM,36.12,14.93,37.95,26.62,53.66,"{""learning_rate"": 0.0692770917650076, ""num_leaves"": 39, ""min_child_samples"": 8, ""subsample"": 0.8212663057499049, ""colsample_bytree"": 0.7716342797372455, ""reg_lambda"": 0.6727251291833518, ""n_estimators"": 329}",30
+catboost,CatBoost,34.98,26.84,38.7,27.24,54.57,"{""learning_rate"": 0.046565758659267105, ""depth"": 3, ""l2_leaf_reg"": 6.203830649436801, ""iterations"": 502}",25

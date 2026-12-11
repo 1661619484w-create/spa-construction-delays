@@ -1,0 +1,14 @@
+feature,perm_mae_increase,perm_std,mean_abs_shap
+payment_delay_days,21.14,2.47,30.2
+change_orders,11.61,0.97,17.13
+weather_downtime_days,10.88,1.09,17.28
+winter_end,3.76,0.87,9.23
+supply_disruptions,3.57,0.39,8.32
+contractor_exp_years,3.1,0.86,9.91
+planned_duration_days,1.05,0.87,6.95
+new_firm,0.38,0.33,1.25
+object_type,0.02,0.06,0.59
+region,-0.02,0.03,0.35
+contract_type,-0.07,0.15,1.36
+budget_per_month,-0.29,0.17,1.29
+budget_mln,-0.48,0.38,2.9

@@ -1,0 +1,308 @@
+{
+  "split": {
+    "train": 686,
+    "valid": 135,
+    "test": 135
+  },
+  "cv_blocks": [
+    {
+      "train": 140,
+      "valid": 139
+    },
+    {
+      "train": 279,
+      "valid": 131
+    },
+    {
+      "train": 410,
+      "valid": 135
+    },
+    {
+      "train": 545,
+      "valid": 141
+    }
+  ],
+  "best_model": "catboost",
+  "n_out_of_sample": 681,
+  "long_delays_oos": {
+    "n": 11,
+    "share_projects": 0.016,
+    "share_of_total_error": 0.219,
+    "all_underestimated": true,
+    "mae_long": 484.2,
+    "mae_rest": 28.4
+  },
+  "paired": {
+    "catboost_vs_median": {
+      "diff": -29.32818463657239,
+      "lo": -33.347045359433565,
+      "hi": -25.591694117101348
+    },
+    "catboost_vs_huber": {
+      "diff": -8.483620373060008,
+      "lo": -10.710274312250608,
+      "hi": -6.344707814277854
+    },
+    "catboost_vs_rf": {
+      "diff": -4.269325420151735,
+      "lo": -5.9169461188526284,
+      "hi": -2.626842850924702
+    },
+    "catboost_vs_lgbm": {
+      "diff": -0.7662566647142991,
+      "lo": -1.9994752750441767,
+      "hi": 0.44583525277800257
+    }
+  },
+  "leakage_check": {
+    "cv_mae_without": 34.98,
+    "cv_mae_with_ext_agreements": 33.31,
+    "corr_with_target": 0.85
+  },
+  "test": {
+    "mae": 26.06,
+    "ci_lo": 22.58,
+    "ci_hi": 29.72,
+    "baseline_mae": 54.59,
+    "improvement_vs_baseline": 0.523,
+    "share_abs_err_le_30": 0.652,
+    "n_long_delays": 0,
+    "mae_without_long": 26.06,
+    "long_delay_errors": []
+  },
+  "interval": {
+    "raw_coverage_valid": 0.57,
+    "raw_coverage_test": 0.615,
+    "conformal_q_days": 22.3,
+    "coverage_test": 0.867,
+    "median_width_test": 104.3
+  },
+  "risk_flag": {
+    "threshold": 0.03,
+    "brier_valid": 0.116,
+    "brier_test": 0.093,
+    "test_positives": 33,
+    "test_caught": 30,
+    "test_flagged": 44,
+    "test_false_alarms": 14,
+    "share_positive_train": 0.216,
+    "n_threshold_selection": 681,
+    "test_recall": 0.909
+  },
+  "ex_ante": {
+    "test_mae": 54.63,
+    "threshold": 0.03,
+    "test_caught": 27,
+    "test_flagged": 96
+  },
+  "tuning": {
+    "median": {
+      "cv_mae": 64.83,
+      "trials": 0,
+      "seconds": null,
+      "params": {},
+      "history": []
+    },
+    "huber": {
+      "cv_mae": 43.33,
+      "trials": 20,
+      "seconds": 2.4,
+      "params": {
+        "epsilon": 1.7358543926614463,
+        "alpha": 0.8584247565945925
+      },
+      "history": [
+        43.41,
+        44.51,
+        44.79,
+        44.29,
+        44.28,
+        44.09,
+        44.75,
+        44.71,
+        44.61,
+        44.72,
+        43.57,
+        43.86,
+        43.65,
+        43.4,
+        43.33,
+        44.23,
+        44.7,
+        43.34,
+        43.46,
+        43.33
+      ]
+    },
+    "rf": {
+      "cv_mae": 39.75,
+      "trials": 20,
+      "seconds": 33.6,
+      "params": {
+        "max_depth": 14,
+        "min_samples_leaf": 4,
+        "max_features": 0.32479561626896214
+      },
+      "history": [
+        45.98,
+        39.75,
+        45.21,
+        47.39,
+        40.43,
+        42.19,
+        41.75,
+        41.65,
+        45.28,
+        44.9,
+        44.09,
+        41.66,
+        40.53,
+        41.75,
+        42.08,
+        45.41,
+        40.97,
+        44.9,
+        40.7,
+        45.51
+      ]
+    },
+    "lgbm": {
+      "cv_mae": 36.12,
+      "trials": 30,
+      "seconds": 11.8,
+      "params": {
+        "learning_rate": 0.0692770917650076,
+        "num_leaves": 39,
+        "min_child_samples": 8,
+        "subsample": 0.8212663057499049,
+        "colsample_bytree": 0.7716342797372455,
+        "reg_lambda": 0.6727251291833518,
+        "n_estimators": 329
+      },
+      "history": [
+        40.94,
+        39.97,
+        37.1,
+        41.34,
+        37.17,
+        36.93,
+        41.11,
+        37.02,
+        43.09,
+        36.72,
+        38.29,
+        36.61,
+        37.91,
+        37.06,
+        37.71,
+        37.14,
+        36.91,
+        36.12,
+        36.63,
+        36.52,
+        36.75,
+        37.15,
+        36.65,
+        37.15,
+        36.99,
+        36.72,
+        36.79,
+        37.02,
+        37.21,
+        36.81
+      ]
+    },
+    "catboost": {
+      "cv_mae": 34.98,
+      "trials": 25,
+      "seconds": 28.2,
+      "params": {
+        "learning_rate": 0.046565758659267105,
+        "depth": 3,
+        "l2_leaf_reg": 6.203830649436801,
+        "iterations": 502
+      },
+      "history": [
+        39.76,
+        35.79,
+        39.59,
+        35.63,
+        36.3,
+        35.81,
+        35.68,
+        35.51,
+        38.72,
+        37.26,
+        40.77,
+        35.18,
+        37.22,
+        35.96,
+        39.36,
+        36.68,
+        34.98,
+        36.0,
+        35.86,
+        35.29,
+        39.07,
+        35.32,
+        35.31,
+        36.03,
+        35.47
+      ]
+    }
+  },
+  "comparison": [
+    {
+      "model": "median",
+      "name": "Медиана (база)",
+      "cv_mae": 64.83,
+      "train_mae": 65.76,
+      "valid_mae": 65.9,
+      "valid_ci_lo": 52.49,
+      "valid_ci_hi": 83.11,
+      "trials": 0
+    },
+    {
+      "model": "huber",
+      "name": "Линейная (Хьюбер)",
+      "cv_mae": 43.33,
+      "train_mae": 44.05,
+      "valid_mae": 47.72,
+      "valid_ci_lo": 36.01,
+      "valid_ci_hi": 63.4,
+      "trials": 20
+    },
+    {
+      "model": "rf",
+      "name": "Случайный лес",
+      "cv_mae": 39.75,
+      "train_mae": 26.71,
+      "valid_mae": 40.92,
+      "valid_ci_lo": 29.75,
+      "valid_ci_hi": 56.47,
+      "trials": 20
+    },
+    {
+      "model": "lgbm",
+      "name": "LightGBM",
+      "cv_mae": 36.12,
+      "train_mae": 14.93,
+      "valid_mae": 37.95,
+      "valid_ci_lo": 26.62,
+      "valid_ci_hi": 53.66,
+      "trials": 30
+    },
+    {
+      "model": "catboost",
+      "name": "CatBoost",
+      "cv_mae": 34.98,
+      "train_mae": 26.84,
+      "valid_mae": 38.7,
+      "valid_ci_lo": 27.24,
+      "valid_ci_hi": 54.57,
+      "trials": 25
+    }
+  ],
+  "data_sha256": "a33d06cc8bab280059b9dde59a6f0a91fd93d28204ed9431c7ac6de89516006d",
+  "total_seconds": 82.1
+}

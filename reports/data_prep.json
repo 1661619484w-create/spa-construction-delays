@@ -1,0 +1,45 @@
+{
+  "log": {
+    "rows_raw": 1000,
+    "renamed_reference": 38,
+    "duplicates_removed": 23,
+    "date_errors_removed": 21,
+    "budget_units_fixed": 26,
+    "invalid_to_missing": 8,
+    "disruptions_filled_zero": 189,
+    "rows_clean": 956,
+    "rows_with_missing": 261
+  },
+  "raw_missing_share": {
+    "object_type": 0.0,
+    "contract_type": 0.0,
+    "region": 0.0,
+    "budget_mln": 0.021,
+    "contractor_exp_years": 0.094,
+    "payment_delay_days": 0.078,
+    "change_orders": 0.033,
+    "supply_disruptions": 0.198,
+    "weather_downtime_days": 0.06,
+    "ext_agreements": 0.0,
+    "planned_start": 0.0,
+    "planned_end": 0.0,
+    "actual_end": 0.0,
+    "record_date": 0.0
+  },
+  "raw_rows_with_missing_share": 0.408,
+  "checks_passed": 7,
+  "checks_total": 7,
+  "delayed_share": 0.7,
+  "median_delay": 27.5,
+  "over_year": 15,
+  "rows_by_year": {
+    "2018": 140,
+    "2019": 139,
+    "2020": 131,
+    "2021": 135,
+    "2022": 141,
+    "2023": 135,
+    "2024": 135
+  },
+  "clean_sha256": "a33d06cc8bab280059b9dde59a6f0a91fd93d28204ed9431c7ac6de89516006d"
+}

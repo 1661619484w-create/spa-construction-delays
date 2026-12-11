@@ -1,0 +1,20 @@
+{
+  "configs": 12,
+  "reps": 30,
+  "runs": 360,
+  "seconds": 487.9,
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "optuna": "5.1.0",
+    "dowhy": "0.14",
+    "econml": "0.17.1",
+    "causal-learn": "0.1.4.8",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0"
+  }
+}
